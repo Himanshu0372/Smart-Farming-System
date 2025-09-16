@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farming System</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-green-700">Smart Farming System</h1>
+            <p id="datetime" class="text-lg text-gray-500 mt-2">Loading date and time...</p>
+        </header>
+
+        <main>
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="card">
+                    <div class="flex items-center">
+                        <div class="icon bg-red-100 text-red-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H9a1 1 0 00-1 1v10a5 5 0 005 5h1a1 1 0 001-1v-2a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a3 3 0 01-3 3H9a3 3 0 01-3-3V6a3 3 0 013-3h2a3 3 0 013 3v10a1 1 0 001 1h1a3 3 0 003-3v-2a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 01-1 1h-1a1 1 0 01-1-1z" /></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-gray-700">Temperature</h2>
+                            <p id="temp-value" class="text-3xl font-bold">-- °C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-center">
+                        <div class="icon bg-blue-100 text-blue-500">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-gray-700">Humidity</h2>
+                            <p id="humidity-value" class="text-3xl font-bold">-- %</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-center">
+                        <div class="icon bg-yellow-100 text-yellow-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-gray-700">Soil Moisture</h2>
+                            <p id="soil-moisture-value" class="text-3xl font-bold">-- %</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="flex items-center">
+                        <div class="icon bg-purple-100 text-purple-500">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-gray-700">Light Intensity</h2>
+                            <p id="ldr-value" class="text-3xl font-bold">-- lux</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-center">
+                        <div class="icon bg-cyan-100 text-cyan-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-2-9.75M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M12 13V15" />
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M10 17L10 19" />
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M14 17L14 19" />
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-gray-700">Rain Status</h2>
+                            <p id="rain-value" class="text-3xl font-bold">--</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-800">Temperature History</h2>
+                    <canvas id="tempChart"></canvas>
+                </div>
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-800">Humidity History</h2>
+                    <canvas id="humidityChart"></canvas>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-800">Water Pump Control</h2>
+                    <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg">
+                        <div>
+                            <p class="text-lg font-medium">Manual Override</p>
+                            <p id="motor-status" class="text-gray-500">Motor is OFF</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="motor-switch">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div id="auto-motor-status" class="mt-4 p-3 bg-green-100 text-green-800 rounded-lg text-center hidden">
+                        Motor turned ON automatically due to low soil moisture.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-800">Crop & Watering Advisor</h2>
+                    <div id="gemini-suggestion-box" class="p-4 bg-gray-100 rounded-lg prose max-w-none">
+                        Click the button to get suggestions based on current conditions.
+                    </div>
+                    <button id="gemini-button" class="mt-4 w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition duration-300 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd" />
+                        </svg>
+                        Ask Gemini
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="Farming.js"></script>
+
+</body>
+</html>
